@@ -1,1 +1,5 @@
-<p>spinner works!</p>
+@if (loading.loading$ | async ) {
+<div class="fixed inset-0 bg-black/50 flex justify-center items-center z-50">
+  <fa-icon [icon]="icon" class="text-6xl text-zinc-100 animate-spin"></fa-icon>
+</div>
+}

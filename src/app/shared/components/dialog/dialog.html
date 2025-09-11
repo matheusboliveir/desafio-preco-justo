@@ -1,0 +1,10 @@
+@if (dialog.dialog$ | async; as data ) {
+<div class="fixed inset-0 bg-black/50 flex justify-center items-center z-50">
+  <app-card [title]="data.title">
+    {{ data.message }}
+    <app-button class="mt-2 mx-auto" [color]="data.color" (click)="dialog.hide()">
+      Close
+    </app-button>
+  </app-card>
+</div>
+}

@@ -1,1 +1,18 @@
-<p>card works!</p>
+<div class="shadow rounded-md bg-zinc-800 p-4 flex flex-col gap-2">
+  @if(title() || buttons()) {
+  <div class="flex justify-between items-center">
+    <h2 [title]="title()" class="truncate text-zinc-100 text-xl font-semibold">{{ title() }}</h2>
+    <div class="flex gap-2 items-center">
+      @for(btn of buttons(); track $index) {
+      <app-icon-button
+        [color]="btn.color || 'zinc'"
+        (click)="btn.action(id())"
+        [icon]="btn.icon"
+      ></app-icon-button>
+      }
+    </div>
+  </div>
+  <hr class="w-full border-b border-zinc-700" />
+  }
+  <ng-content></ng-content>
+</div>

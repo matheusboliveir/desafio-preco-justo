@@ -1,0 +1,5 @@
+<div class="flex justify-center items-center gap-2">
+  <p class="text-xs mr-4">Page: {{ page() }}</p>
+  <app-icon-button [icon]="iconLeft" (click)="returnPage()"></app-icon-button>
+  <app-icon-button [icon]="iconRight" (click)="nextPage()"></app-icon-button>
+</div>
