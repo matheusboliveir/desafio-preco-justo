@@ -1,1 +1,6 @@
-<p>post-edit works!</p>
+<div class="flex flex-col gap-2">
+  <h3 class="text-2xl">Post Id: {{ postId }}</h3>
+  <app-input label="Title:" [(value)]="textTitle"></app-input>
+  <app-input [textArea]="true" label="Body:" [(value)]="textComment"></app-input>
+  <app-button class="w-full" (click)="editPost()">Send</app-button>
+</div>

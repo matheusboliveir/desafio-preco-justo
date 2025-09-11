@@ -1,10 +1,27 @@
-@if (dialog.dialog$ | async; as data ) {
-<div class="fixed inset-0 bg-black/50 flex justify-center items-center z-50">
-  <app-card [title]="data.title">
+@if (dialog$(); as data) {
+<div
+  (click)="dialog.hide()"
+  class="fixed cursor-pointer inset-0 bg-black/50 flex justify-center items-center z-50"
+>
+  <app-card
+    (click)="$event.stopPropagation()"
+    [title]="data.title"
+    class="w-1/2 max-w-80 cursor-default"
+  >
+    @if(typeof data.message === 'string') {
     {{ data.message }}
-    <app-button class="mt-2 mx-auto" [color]="data.color" (click)="dialog.hide()">
-      Close
-    </app-button>
+    }
+    <ng-template #dynamicComponent></ng-template>
+    <div class="flex gap-2">
+      @if (data.callBack) {
+      <app-button class="mt-2 mx-auto" [color]="'zinc'" (click)="dialog.hide(true)">
+        Confirm
+      </app-button>
+      }
+      <app-button class="mt-2 mx-auto" [color]="data.color" (click)="dialog.hide()">
+        Close
+      </app-button>
+    </div>
   </app-card>
 </div>
 }

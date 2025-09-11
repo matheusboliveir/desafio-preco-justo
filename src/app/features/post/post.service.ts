@@ -1,7 +1,16 @@
 import { inject, Injectable } from '@angular/core';
 import { ApiService } from '../../core/services/api.service';
 import { Post, PostDetail } from '../../@types/Post';
-import { BehaviorSubject, combineLatest, Observable, of, switchMap } from 'rxjs';
+import {
+  BehaviorSubject,
+  catchError,
+  combineLatest,
+  EMPTY,
+  find,
+  Observable,
+  of,
+  switchMap,
+} from 'rxjs';
 import { User } from '../../@types/User';
 import { Comment } from '../../@types/Comment';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -15,15 +24,17 @@ export class PostService {
   private posts!: BehaviorSubject<Post[]>;
 
   public getPosts(): Observable<Post[]> {
-    return this.api.get<Post[]>(this.BASE).pipe(
-      switchMap((posts) => {
-        if (!this.posts) {
-          this.posts = new BehaviorSubject<Post[]>(posts);
-        }
-        this.posts.next(posts);
-        return this.posts.asObservable();
-      })
-    );
+    return this.posts
+      ? this.posts.asObservable()
+      : this.api.get<Post[]>(this.BASE).pipe(
+          switchMap((posts) => {
+            if (!this.posts) {
+              this.posts = new BehaviorSubject<Post[]>(posts);
+            }
+            this.posts.next(posts);
+            return this.posts.asObservable();
+          })
+        );
   }
 
   public getPostDetails(id: number): Observable<PostDetail> {
@@ -45,5 +56,35 @@ export class PostService {
 
   public sendComment(comment: Comment): Observable<Comment> {
     return this.api.post<Comment>(`${this.BASE}/${comment.postId}/comments`, comment);
+  }
+
+  public deletePost(id: number): Observable<void> {
+    const oldPosts = structuredClone(this.posts.value);
+    const newPostArr = this.posts.value.filter((p) => p.id !== id);
+    this.posts.next(newPostArr);
+    return this.api.delete<void>(`${this.BASE}/${id}`).pipe(
+      catchError(() => {
+        this.posts.next(oldPosts);
+        return EMPTY;
+      })
+    );
+  }
+
+  public editPost(id: number, title: string, body: string): Observable<Post> {
+    const oldPosts = structuredClone(this.posts.value);
+    const post = this.posts.value.map((p) => {
+      if (p.id === id) {
+        p.title = title;
+        p.body = body;
+      }
+      return p;
+    });
+    this.posts.next(post);
+    return this.api.put<Post>(`${this.BASE}/${id}`, { id, title, body }).pipe(
+      catchError(() => {
+        this.posts.next(oldPosts);
+        return of(oldPosts.find((p) => p.id === id)!);
+      })
+    );
   }
 }

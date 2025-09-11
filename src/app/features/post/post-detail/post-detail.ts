@@ -2,7 +2,7 @@ import { DialogService } from './../../../shared/services/dialog.service';
 import { PostService } from './../post.service';
 import { Post } from './../../../@types/Post';
 import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { User } from '../../../@types/User';
 import { Comment } from '../../../@types/Comment';
 import { Subscription } from 'rxjs';
@@ -10,6 +10,7 @@ import { CommonModule } from '@angular/common';
 import { Card } from '../../../shared/components/ui/card/card';
 import { Input } from '../../../shared/components/ui/input/input';
 import { Button } from '../../../shared/components/ui/button/button';
+import { PostEdit } from '../components/post-edit/post-edit';
 
 @Component({
   selector: 'app-post-detail',
@@ -19,6 +20,7 @@ import { Button } from '../../../shared/components/ui/button/button';
 })
 export class PostDetail implements OnInit, OnDestroy {
   private route = inject(ActivatedRoute);
+  private router = inject(Router);
   private postService = inject(PostService);
   private dialogService = inject(DialogService);
   private dataSubscriber!: Subscription;
@@ -42,6 +44,28 @@ export class PostDetail implements OnInit, OnDestroy {
     this.dataSubscriber.unsubscribe();
   }
 
+  public clickToDelete(): void {
+    this.dialogService.show(
+      'Are you sure?',
+      'This action cannot be undone.',
+      'red',
+      this.deletePost.bind(this)
+    );
+  }
+
+  public openEditModal() {
+    this.dialogService.show(
+      'Edit Post',
+      PostEdit,
+      'zinc',
+      (data: Post) => {
+        if (!data) return;
+        this.post = data;
+      },
+      { postId: this.post.id }
+    );
+  }
+
   public sendComment(): void {
     const comment: Comment = {
       body: this.textComment(),
@@ -61,6 +85,13 @@ export class PostDetail implements OnInit, OnDestroy {
       error: () => {
         this.comments.pop();
       },
+    });
+  }
+
+  private deletePost(): void {
+    this.postService.deletePost(this.post.id).subscribe(() => {
+      this.dialogService.show('Success', 'Post deleted successfully!', 'zinc');
+      this.router.navigate(['']);
     });
   }
 }
