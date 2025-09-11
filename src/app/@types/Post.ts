@@ -1,3 +1,4 @@
+import { Comment } from './Comment';
 import { User } from './User';
 
 export interface Post {
@@ -7,6 +8,8 @@ export interface Post {
   body: string;
 }
 
-export interface PostWithUser extends Post {
+export interface PostDetail {
+  post: Post;
   user: User;
+  comments: Comment[];
 }

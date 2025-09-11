@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, Type } from '@angular/core';
 import { btnColors } from '../../@types/CardButton';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { DialogOptions } from '../../@types/DialogOptions';
@@ -13,11 +13,20 @@ export class DialogService {
     return this.dialog.asObservable();
   }
 
-  public show(title: string, message: string, color: btnColors): void {
-    this.dialog.next({ title, message, color });
+  public show(
+    title: string,
+    message: string | Type<any>,
+    color: btnColors,
+    callBack?: (data?: any) => void,
+    data?: Record<string, any>
+  ): void {
+    this.dialog.next({ title, message, color, data, callBack });
   }
 
-  public hide(): void {
+  public hide(callback = false, data?: any): void {
+    if (callback && this.dialog.value?.callBack) {
+      this.dialog.value.callBack(data);
+    }
     this.dialog.next(undefined);
   }
 }
