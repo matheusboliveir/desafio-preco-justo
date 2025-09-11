@@ -1,1 +1,35 @@
-<p>post-detail works!</p>
+<div class="flex flex-col gap-4">
+  <h1 class="text-3xl font-bold">Post Detail</h1>
+  <div class="flex w-full gap-4">
+    <div class="flex flex-col flex-1 gap-2">
+      <div class="flex gap-1 items-baseline">
+        <h2 class="text-xl">Author: {{ user.name }}</h2>
+        <p class="text-xs">@{{ user.username }}</p>
+      </div>
+      <p>Email: {{ user.email }}</p>
+      <p>Phone: {{ user.phone }}</p>
+      <p>Website: {{ user.website }}</p>
+    </div>
+    <div class="flex gap-4 flex-col w-1/4">
+      <app-button (click)="openEditModal()">Edit</app-button>
+      <app-button color="red" (click)="clickToDelete()">Delete</app-button>
+    </div>
+  </div>
+  <app-card [title]="post.title">
+    <p class="text-base">{{ post.body }}</p>
+  </app-card>
+  <h2 class="text-2xl">Comments</h2>
+  @for (comment of comments; track comment.id) {
+  <app-card [title]="comment.name" [id]="comment.id + ''" [buttons]="commentButtons">
+    <p class="text-sm">{{ comment.body }}</p>
+    <p class="text-xs italic">- {{ comment.email }}</p>
+  </app-card>
+  }
+  <div class="flex flex-col gap-2">
+    <h3 class="text-2xl">Comment:</h3>
+    <app-input label="Title:" [(value)]="textTitle"></app-input>
+    <app-input [textArea]="true" label="Body:" [(value)]="textComment"></app-input>
+    <app-input label="E-mail:" [(value)]="textEmail"></app-input>
+    <app-button class="w-full" (click)="sendComment()">Send</app-button>
+  </div>
+</div>

@@ -1,1 +1,14 @@
-<p>post-list works!</p>
+<div class="flex flex-col gap-4">
+  <app-input class="mb-4" label="Search by title or body: " [(value)]="searchInput"></app-input>
+  @for(post of paginatedPosts(); track post.id) {
+  <app-card [title]="post.title" [id]="post.id + ''" [buttons]="cardButtons">
+    <p class="text-base">{{ post.body }}</p>
+    <span class="text-zinc-400 text-xs">Post #{{ post.id }} by User #{{ post.userId }}</span>
+  </app-card>
+  }
+  <app-paginator
+    class="ml-auto"
+    [(page)]="page"
+    [totalItems]="posts()?.length ?? 0"
+  ></app-paginator>
+</div>
