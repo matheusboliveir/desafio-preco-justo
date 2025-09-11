@@ -20,7 +20,7 @@
   </app-card>
   <h2 class="text-2xl">Comments</h2>
   @for (comment of comments; track comment.id) {
-  <app-card [title]="comment.name">
+  <app-card [title]="comment.name" [id]="comment.id + ''" [buttons]="commentButtons">
     <p class="text-sm">{{ comment.body }}</p>
     <p class="text-xs italic">- {{ comment.email }}</p>
   </app-card>

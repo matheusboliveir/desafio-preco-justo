@@ -58,6 +58,10 @@ export class PostService {
     return this.api.post<Comment>(`${this.BASE}/${comment.postId}/comments`, comment);
   }
 
+  public deleteComment(id: number): Observable<void> {
+    return this.api.delete<void>(`comments/${id}`);
+  }
+
   public deletePost(id: number): Observable<void> {
     const oldPosts = structuredClone(this.posts.value);
     const newPostArr = this.posts.value.filter((p) => p.id !== id);
@@ -68,6 +72,10 @@ export class PostService {
         return EMPTY;
       })
     );
+  }
+
+  public editComment(id: number, name: string, body: string, email: string): Observable<Comment> {
+    return this.api.put<Comment>(`comments/${id}`, { id, name, body, email });
   }
 
   public editPost(id: number, title: string, body: string): Observable<Post> {
