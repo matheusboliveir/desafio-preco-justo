@@ -4,7 +4,11 @@
   class="fixed cursor-pointer inset-0 bg-black/50 flex justify-center items-center z-50"
 >
   <app-card
+    #modalBody
     (click)="$event.stopPropagation()"
+    role="dialog"
+    aria-modal="true"
+    (keydow.escape)="dialog.hide()"
     [title]="data.title"
     class="w-1/2 max-w-80 cursor-default"
   >
