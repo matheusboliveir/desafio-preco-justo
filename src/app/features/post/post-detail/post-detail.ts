@@ -1,11 +1,66 @@
-import { Component } from '@angular/core';
+import { DialogService } from './../../../shared/services/dialog.service';
+import { PostService } from './../post.service';
+import { Post } from './../../../@types/Post';
+import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { User } from '../../../@types/User';
+import { Comment } from '../../../@types/Comment';
+import { Subscription } from 'rxjs';
+import { CommonModule } from '@angular/common';
+import { Card } from '../../../shared/components/ui/card/card';
+import { Input } from '../../../shared/components/ui/input/input';
+import { Button } from '../../../shared/components/ui/button/button';
 
 @Component({
   selector: 'app-post-detail',
-  imports: [],
+  imports: [CommonModule, Card, Input, Button],
   templateUrl: './post-detail.html',
-  styleUrl: './post-detail.css'
+  styleUrl: './post-detail.css',
 })
-export class PostDetail {
+export class PostDetail implements OnInit, OnDestroy {
+  private route = inject(ActivatedRoute);
+  private postService = inject(PostService);
+  private dialogService = inject(DialogService);
+  private dataSubscriber!: Subscription;
+  public user!: User;
+  public post!: Post;
+  public comments!: Comment[];
+  public textTitle = signal<string>('');
+  public textComment = signal<string>('');
+  public textEmail = signal<string>('');
 
+  public ngOnInit(): void {
+    this.dataSubscriber = this.route.data.subscribe((data) => {
+      const detail = data['details'] as PostDetail;
+      this.post = detail.post;
+      this.user = detail.user;
+      this.comments = detail.comments;
+    });
+  }
+
+  public ngOnDestroy(): void {
+    this.dataSubscriber.unsubscribe();
+  }
+
+  public sendComment(): void {
+    const comment: Comment = {
+      body: this.textComment(),
+      name: this.textTitle(),
+      email: this.textEmail(),
+      postId: this.post.id,
+      id: this.comments.length + 1,
+    };
+    this.comments.push(comment);
+    this.textComment.set('');
+    this.textEmail.set('');
+    this.textTitle.set('');
+    this.postService.sendComment(comment).subscribe({
+      next: () => {
+        this.dialogService.show('Success', 'Comment sent successfully!', 'zinc');
+      },
+      error: () => {
+        this.comments.pop();
+      },
+    });
+  }
 }

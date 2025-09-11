@@ -1,1 +1,21 @@
-<p>input works!</p>
+<div class="flex flex-col gap-1">
+  <label class="text-lg" [for]="label() + 'Input'">{{ label() }}</label>
+  @if (textArea()) {
+  <textarea
+    class="border-2 py-2 px-4 border-zinc-100 bg-transparent rounded-md focus:outline-none focus:border-blue-500"
+    [id]="label() + 'Input'"
+    type="text"
+    [value]="value()"
+    (input)="onInput($event)"
+  >
+  </textarea>
+  } @else {
+  <input
+    class="border-2 py-2 px-4 border-zinc-100 bg-transparent rounded-md focus:outline-none focus:border-blue-500"
+    [id]="label() + 'Input'"
+    type="text"
+    [value]="value()"
+    (input)="onInput($event)"
+  />
+  }
+</div>

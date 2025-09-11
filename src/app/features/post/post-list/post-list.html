@@ -1,5 +1,5 @@
 <div class="flex flex-col gap-4">
-  @for(post of paginatedPosts(); track $index) {
+  @for(post of paginatedPosts(); track post.id) {
   <app-card [title]="post.title" [id]="post.id + ''" [buttons]="cardButtons">
     <p class="text-base">{{ post.body }}</p>
     <span class="text-zinc-400 text-xs">Post #{{ post.id }} by User #{{ post.userId }}</span>
