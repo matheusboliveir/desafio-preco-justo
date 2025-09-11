@@ -1,8 +1,10 @@
 import { CommonModule } from '@angular/common';
 import {
+  AfterViewInit,
   Component,
   ComponentRef,
   effect,
+  ElementRef,
   inject,
   OnInit,
   viewChild,
@@ -19,10 +21,11 @@ import { toSignal } from '@angular/core/rxjs-interop';
   templateUrl: './dialog.html',
   styleUrl: './dialog.css',
 })
-export class Dialog {
+export class Dialog implements AfterViewInit {
   public dialog = inject(DialogService);
   public dialog$ = toSignal(this.dialog.dialog$);
   public container = viewChild('dynamicComponent', { read: ViewContainerRef });
+  public modalBody = viewChild('modalBody', { read: ElementRef<HTMLDivElement> });
   private componentRef!: ComponentRef<any>;
   constructor() {
     effect(() => {
@@ -43,5 +46,9 @@ export class Dialog {
         this.componentRef.changeDetectorRef.detectChanges();
       }
     });
+  }
+
+  public ngAfterViewInit(): void {
+    this.modalBody()?.nativeElement.focus();
   }
 }

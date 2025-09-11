@@ -1,7 +1,13 @@
 <div class="shadow rounded-md bg-zinc-800 p-4 flex flex-col gap-2">
   @if(title() || buttons()) {
-  <div class="flex justify-between items-center">
-    <h2 [title]="title()" class="truncate text-zinc-100 text-xl font-semibold">{{ title() }}</h2>
+  <div class="flex justify-between items-center" attr.aria-labelledby="card-title-{{ id() }}">
+    <h2
+      id="card-title-{{ id() }}"
+      [title]="title()"
+      class="truncate text-zinc-100 text-xl font-semibold"
+    >
+      {{ title() }}
+    </h2>
     <div class="flex gap-2 items-center">
       @for(btn of buttons(); track $index) {
       <app-icon-button
