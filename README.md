@@ -1,59 +1,116 @@
-# DesafioPrecoJusto
+# 📌 Desafio Técnico – Preço Justo
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.0.
+Aplicação **Angular** construída como parte do desafio técnico para gerenciar **Posts e Comentários** consumindo a API pública [JSONPlaceholder](https://jsonplaceholder.typicode.com/posts).
 
-## Development server
+O projeto demonstra domínio de **Angular (standalone, feature folders, signals, RxJS, interceptors, roteamento)**, boas práticas de código, acessibilidade e integração com API.
 
-To start a local development server, run:
+---
 
-```bash
-ng serve
-```
+## 🚀 Requisitos Implementados
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- [x] Consumo da API pública `https://jsonplaceholder.typicode.com/posts`
+- [x] CRUD completo de **Posts** (Create/Read/Update/Delete)
+- [x] Modal acessível para editar título e corpo do Post
+- [x] Confirmação antes de excluir um Post
+- [x] CRUD de **Comentários** relacionados a cada Post
+- [x] Exibição de comentários na página de detalhes do Post
+- [x] Cache in-memory para Posts/Comentários com atualizações otimistas e rollback em caso de erro
+- [x] Tabela de Posts com:
+  - Paginação
+  - Ordenação
+  - Busca (título/corpo)
+- [x] Tratamento de estados de carregamento e erro (spinners, mensagens amigáveis)
+- [x] Layout responsivo e estilizado com **Tailwind CSS**
+- [x] Acessibilidade básica:
+  - Foco no teclado
+  - Rótulos e `aria-*`
+  - Navegação de modal
+- [x] Estrutura organizada em **feature folders**
+- [x] Uso de **Signals** e **RxJS**
+- [x] Interceptor para tratamento de erros
+- [x] Roteamento com:
+  - `/posts` → listagem
+  - `/posts/:id` → detalhes do post + comentários
 
-## Code scaffolding
+---
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## 🛠️ Tecnologias Utilizadas
 
-```bash
-ng generate component component-name
-```
+- [Angular CLI](https://github.com/angular/angular-cli) versão 20.3.0 (standalone components + signals)
+- [RxJS](https://rxjs.dev/)
+- [Tailwind CSS](https://tailwindcss.com/)
+- [TypeScript](https://www.typescriptlang.org/)
+- [JSONPlaceholder API](https://jsonplaceholder.typicode.com/)
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+---
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+## 📂 Estrutura de Pastas
 
 ```bash
-ng e2e
+src/app/
+  types/
+  core/
+    interceptors/
+    services/
+  shared/
+    components/
+      .../
+      ui/
+    services/
+  features/
+    .../
+      pages/
+      components/
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## ▶️ Como Rodar o Projeto
 
-## Additional Resources
+### Pré-requisitos
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Node.js ^20.19.0
+
+### Instalação
+
+```bash
+git clone https://github.com/matheusboliveir/desafio-preco-justo.git
+cd preco-justo
+npm install
+```
+
+### Rodando a aplicação
+
+```bash
+  ng serve
+```
+
+ou
+
+```bash
+  npm start
+```
+
+## 📐 Decisões de Arquitetura & Trade-offs
+
+### Signals + RxJS:
+
+Optei por usar signals onde simplifica o reativo local (ex.: modal aberto, debounce de input) e RxJS onde há fluxo assíncrono com a API (CRUD, cache in-memory).
+
+### Cache otimista:
+
+Implementado em serviço in-memory (BehaviorSubject) com rollback em caso de erro da API.
+
+### Acessibilidade:
+
+Modal com role="dialog", aria-modal, foco no teclado, escape para fechar e trap de foco.
+
+### Interceptores:
+
+Tratamento de erros para mostrar automaticamente para usuario a mensagem com tratamento especial de mensagem caso erro 404, interceptor de loading para evitar fazer manualmente em cada requisição.
+
+### Feature folders:
+
+Organização clara, facilita escalabilidade.
+
+## 🌐 Deploy
+
+Aplicação foi publicada na Vercel: [Demo Online](https://desafio-preco-justo.vercel.app/)
